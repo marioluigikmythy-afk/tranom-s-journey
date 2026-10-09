@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as T1RouteImport } from './routes/t1'
 import { Route as TermsRouteImport } from './routes/terms'
+import { Route as ApiPublicRecoveryRequestRouteImport } from './routes/api/public/recovery-request'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -34,18 +35,26 @@ const TermsRoute = TermsRouteImport.update({
   path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicRecoveryRequestRoute =
+  ApiPublicRecoveryRequestRouteImport.update({
+    id: '/api/public/recovery-request',
+    path: '/api/public/recovery-request',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/privacy': typeof PrivacyRoute
   '/t1': typeof T1Route
   '/terms': typeof TermsRoute
+  '/api/public/recovery-request': typeof ApiPublicRecoveryRequestRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/privacy': typeof PrivacyRoute
   '/t1': typeof T1Route
   '/terms': typeof TermsRoute
+  '/api/public/recovery-request': typeof ApiPublicRecoveryRequestRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -53,13 +62,21 @@ export interface FileRoutesById {
   '/privacy': typeof PrivacyRoute
   '/t1': typeof T1Route
   '/terms': typeof TermsRoute
+  '/api/public/recovery-request': typeof ApiPublicRecoveryRequestRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/privacy' | '/t1' | '/terms'
+  fullPaths:
+    '/' | '/privacy' | '/t1' | '/terms' | '/api/public/recovery-request'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/privacy' | '/t1' | '/terms'
-  id: '__root__' | '/' | '/privacy' | '/t1' | '/terms'
+  to: '/' | '/privacy' | '/t1' | '/terms' | '/api/public/recovery-request'
+  id:
+    | '__root__'
+    | '/'
+    | '/privacy'
+    | '/t1'
+    | '/terms'
+    | '/api/public/recovery-request'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -67,6 +84,7 @@ export interface RootRouteChildren {
   PrivacyRoute: typeof PrivacyRoute
   T1Route: typeof T1Route
   TermsRoute: typeof TermsRoute
+  ApiPublicRecoveryRequestRoute: typeof ApiPublicRecoveryRequestRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -99,6 +117,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/recovery-request': {
+      id: '/api/public/recovery-request'
+      path: '/api/public/recovery-request'
+      fullPath: '/api/public/recovery-request'
+      preLoaderRoute: typeof ApiPublicRecoveryRequestRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -107,6 +132,7 @@ const rootRouteChildren: RootRouteChildren = {
   PrivacyRoute: PrivacyRoute,
   T1Route: T1Route,
   TermsRoute: TermsRoute,
+  ApiPublicRecoveryRequestRoute: ApiPublicRecoveryRequestRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

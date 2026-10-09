@@ -10,3 +10,4 @@
 <!-- LOVABLE:END -->
 
 - Pages are the imported static Tranom site: body HTML lives in src/content/*.html, rendered by StaticPage; CSS/JS/images in public/assets. Why: keeps the original design exactly.
+- Payments go through PaymeGate: /api/public/checkout creates the order, /api/public/paymegate-webhook re-fetches the order from PaymeGate before trusting it. Why: PaymeGate webhooks have no known signature.

@@ -1,19 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
+import html from "@/content/index.html?raw";
+import { StaticPage, staticHead } from "@/components/StaticPage";
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "Home" },
-      { name: "description", content: "A clean, blank starting page." },
-      { property: "og:title", content: "Home" },
-      { property: "og:description", content: "A clean, blank starting page." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-    ],
-  }),
-  component: Index,
+  head: () =>
+    staticHead(
+      "Tranom | Roblox Account Recovery Service",
+      "Locked out of your Roblox account? Tranom's AI-assisted recovery service builds your proof of ownership and support request, using official Roblox channels.",
+      "/",
+    ),
+  component: () => <StaticPage html={html} />,
 });
-
-function Index() {
-  return <main className="min-h-screen bg-background" />;
-}

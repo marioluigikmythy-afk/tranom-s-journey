@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Pages are the imported static Tranom site: body HTML lives in src/content/*.html, rendered by StaticPage; CSS/JS/images in public/assets. Why: keeps the original design exactly.

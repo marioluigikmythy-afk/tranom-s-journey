@@ -14,7 +14,36 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      recovery_requests: {
+        Row: {
+          created_at: string
+          details: string
+          email: string
+          id: string
+          name: string
+          roblox_username: string
+          situation: string
+        }
+        Insert: {
+          created_at?: string
+          details: string
+          email: string
+          id?: string
+          name: string
+          roblox_username: string
+          situation: string
+        }
+        Update: {
+          created_at?: string
+          details?: string
+          email?: string
+          id?: string
+          name?: string
+          roblox_username?: string
+          situation?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never

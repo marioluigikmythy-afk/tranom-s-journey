@@ -3,6 +3,7 @@
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <symbol id="spark" viewBox="0 0 24 24"><path d="M12 0c.6 6.3 5.7 11.4 12 12-6.3.6-11.4 5.7-12 12-.6-6.3-5.7-11.4-12-12C6.3 11.4 11.4 6.3 12 0Z"/></symbol>
   <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h13m-5-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="external" viewBox="0 0 24 24"><path d="M14 5h5v5m0-5-8 8M18 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 
 <div class="page">
@@ -15,11 +16,12 @@
       <span class="sr-only">Menu</span><span class="nav__bars" aria-hidden="true"></span>
     </button>
     <nav class="nav__links" id="nav-links" aria-label="Main">
-      <a href="/t1">Meet <span class="t1n">T1</span></a>
-      <a href="#use-cases">Use cases</a>
       <a href="#how">How it works</a>
-      <a href="#safety">Safety</a>
+      <a href="/t1">Meet <span class="t1n">T1</span></a>
+      <a href="/pricing">Pricing</a>
+      <a href="/about">About</a>
       <a href="#faq">FAQ</a>
+      <a href="/contact">Contact</a>
     </nav>
     <a class="btn btn--navy nav__cta" href="#start">Start recovery</a>
   </header>
@@ -35,8 +37,9 @@
       <div class="hero__content">
         <svg class="hero__mark" aria-hidden="true" focusable="false"><use href="#spark"/></svg>
         <h1 id="hero-title">Recover What's Yours</h1>
-        <p>AI-powered recovery for Roblox accounts. We build your proof of ownership, write your request to Roblox Support, and help you lock the account down once it's back.</p>
+        <p>Independent, AI-assisted help with Roblox account recovery. We work out your proof of ownership, write your request to Roblox Support, follow up every day, and help you lock the account down once it's back.</p>
         <a class="btn btn--black" href="#start">Start recovery</a>
+        <ul class="assure" aria-label="How we keep you safe"><li>Never asks for passwords, codes or cookies</li><li>Official Roblox channels only</li><li>Not affiliated with Roblox</li><li>Full refund if you cancel before work starts</li><li>Tranom Technologies LLC, Spokane, WA</li></ul>
       </div>
     </section>
 
@@ -44,8 +47,12 @@
       <div class="about__lead">
         <h2 id="about-title">What is Tranom?</h2>
         <a class="btn btn--navy" href="#start">Start recovery</a>
+        <ul class="assure" aria-label="How we keep you safe"><li>Never asks for passwords, codes or cookies</li><li>Official Roblox channels only</li><li>Not affiliated with Roblox</li><li>Full refund if you cancel before work starts</li><li>Tranom Technologies LLC, Spokane, WA</li></ul>
       </div>
-      <p class="about__text">Tranom is an AI-powered recovery service that turns a lost Roblox account into a clear, well-documented case, using only Roblox's official recovery and support channels.</p>
+      <div class="about__body">
+        <p class="about__text">Tranom is an independent, paid service that turns a lost Roblox account into a clear, well-documented case, using only Roblox's official recovery and support channels.</p>
+        <p class="about__note">Run by Tranom Technologies LLC. Standard cases cost $49 and Priority cases $99. <a href="/pricing">See pricing</a></p>
+      </div>
     </section>
 
     <section class="features" aria-label="Why Tranom">
@@ -79,6 +86,52 @@
         <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.5 18h3"/></svg>Lost 2-Step</li>
         <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="m6 6 12 12"/></svg>Banned</li>
       </ul>
+    </section>
+
+    <section class="versus" id="free-vs-tranom" aria-labelledby="versus-title">
+      <div class="versus__head">
+        <div>
+          <p class="eyebrow">Free vs. Tranom</p>
+          <h2 id="versus-title">You don't need us to contact Roblox</h2>
+        </div>
+        <p>Roblox Support is free, and anyone can use it. Tranom is a paid service for when you'd like help doing it well. We have no special access to Roblox, and only Roblox can restore an account.</p>
+      </div>
+      <div class="versus__grid">
+        <article class="versus__card versus__card--free">
+          <div class="versus__top">
+            <h3>Roblox Support</h3>
+            <span class="price-tag">Free</span>
+          </div>
+          <ul class="ticks">
+            <li>Contact Roblox directly, at no cost</li>
+            <li>You decide what proof to send</li>
+            <li>You follow up on your own</li>
+          </ul>
+          <a class="link-arrow" href="https://www.roblox.com/support" target="_blank" rel="noopener"><span class="link-arrow__icon"><svg aria-hidden="true" focusable="false"><use href="#external"/></svg></span>Open Roblox Support</a>
+        </article>
+        <article class="versus__card versus__card--paid">
+          <div class="versus__top">
+            <h3>Tranom</h3>
+            <span class="price-tag price-tag--light">$49 or $99 per case</span>
+          </div>
+          <ul class="ticks ticks--light">
+            <li>We work out exactly what proof Roblox needs for your case</li>
+            <li>We write your support request or appeal for you</li>
+            <li><span class="t1n">T1</span> and our agents follow up with Roblox every day</li>
+            <li>We help you lock the account down once it's back</li>
+            <li>Full refund if you cancel before work starts</li>
+          </ul>
+          <a class="link-arrow link-arrow--light" href="/pricing"><span class="link-arrow__icon"><svg aria-hidden="true" focusable="false"><use href="#arrow"/></svg></span>See pricing and refunds</a>
+        </article>
+      </div>
+      <div class="fit">
+        <h3 class="fit__title">Tranom is for you if</h3>
+        <ul class="fit__list">
+          <li><strong>Your tickets keep getting rejected.</strong> We find what's missing and help you send a stronger request.</li>
+          <li><strong>You don't know what proof to send.</strong> We tell you exactly what counts and how to find it.</li>
+          <li><strong>You want someone to follow up.</strong> <span class="t1n">T1</span> and our agents check in with Roblox every day until your case is done.</li>
+        </ul>
+      </div>
     </section>
 
     <section class="cases" id="use-cases" aria-labelledby="cases-title">
@@ -249,10 +302,13 @@
             <p class="field__error" id="err-consent" aria-live="polite"></p>
           </div>
 
+          <p class="form__price">Sending this form is free. We'll tell you whether your case is Standard ($49) or Priority ($99) before you pay anything.</p>
+
           <div class="form__submit">
             <button class="btn btn--navy btn--lg" type="submit" id="submit-btn">Start recovery</button>
             <p class="form__status" id="form-status" role="status" aria-live="polite"></p>
           </div>
+          <ul class="assure" aria-label="How we keep you safe"><li>Never asks for passwords, codes or cookies</li><li>Official Roblox channels only</li><li>Not affiliated with Roblox</li><li>Full refund if you cancel before work starts</li><li>Tranom Technologies LLC, Spokane, WA</li></ul>
         </form>
 
         <div class="form-done" id="form-done" tabindex="-1" hidden>
@@ -266,16 +322,28 @@
     <section class="safety" id="safety" aria-labelledby="safety-title">
       <div class="safety__lead">
         <p class="eyebrow">Safety</p>
-        <h2 id="safety-title">Built to keep you in control</h2>
+        <h2 id="safety-title">How we keep you safe</h2>
       </div>
       <div class="safety__grid">
         <article>
-          <h3>No passwords, ever</h3>
-          <p>We never sign in to your account and never ask for passwords, verification codes or browser cookies.</p>
+          <h3>No passwords, codes or cookies</h3>
+          <p>We never sign in to your account and never ask for passwords, 2-Step codes or browser cookies. Anyone who does is not us.</p>
         </article>
         <article>
-          <h3>Official channels only</h3>
-          <p>Every step goes through Roblox's own reset page, Support form or appeals process. Only Roblox can restore an account.</p>
+          <h3>Official Roblox channels only</h3>
+          <p>Every step goes through Roblox's own reset page, Support form or appeals process. We use no tricks or loopholes.</p>
+        </article>
+        <article>
+          <h3>Not affiliated with Roblox</h3>
+          <p>We're an independent company with no special access. Contacting Roblox Support yourself is free, and only Roblox can restore an account.</p>
+        </article>
+        <article>
+          <h3>A fair refund policy</h3>
+          <p>Cancel before we start work and you get a full refund. If we don't deliver part of what we agreed, we refund that part. <a href="/pricing#refunds">Refund details</a></p>
+        </article>
+        <article>
+          <h3>A real, registered business</h3>
+          <p>Tranom Technologies LLC, 524 W Riverside Ave, Suite N, Spokane, WA 99201, United States. Email support@tranom.com, and we reply within one business day.</p>
         </article>
         <article>
           <h3>Only what your case needs</h3>
@@ -288,12 +356,24 @@
       <h2 id="faq-title">Questions</h2>
       <div class="faq__list">
         <details>
-          <summary>Is Tranom part of Roblox?</summary>
-          <p>No. Tranom is an independent service and isn't affiliated with Roblox Corporation. We prepare you for Roblox's official recovery process, and Roblox Support makes the final decision.</p>
+          <summary>Is Tranom legit?</summary>
+          <p>Tranom is a registered US business: Tranom Technologies LLC, 524 W Riverside Ave, Suite N, Spokane, WA 99201, United States. We're an independent, paid service, not part of Roblox, with no special access. Everything we do goes through Roblox's official support channels, we never ask for your password, our prices are published on the <a href="/pricing">pricing page</a>, and you get a full refund if you cancel before work starts.</p>
         </details>
         <details>
-          <summary>Can you guarantee I get my account back?</summary>
-          <p>Nobody can promise that, and you should be wary of anyone who does. Only Roblox can restore an account. We help you send the clearest request with the strongest proof you have.</p>
+          <summary>Why pay when Roblox support is free?</summary>
+          <p>You don't have to. Roblox Support is free and <a href="https://www.roblox.com/support" target="_blank" rel="noopener">anyone can contact it</a>. People pay us when they don't know what proof Roblox needs, when their tickets keep getting rejected, or when they want someone to follow up every day. You pay for that help, not for access, because we have none.</p>
+        </details>
+        <details>
+          <summary>How much does it cost?</summary>
+          <p>A Standard case costs $49 and a Priority case costs $99, one time, with no subscriptions or hidden fees. Sending the form is free, and we tell you which applies before you pay. <a href="/pricing">See what's included</a>.</p>
+        </details>
+        <details>
+          <summary>What if my account isn't recovered?</summary>
+          <p>Only Roblox can restore an account, so we can't guarantee it, and nobody honest can. If you cancel before we start work, you get a full refund. Once work has started, the fee covers the work we've done and isn't refunded just because Roblox says no. If we fail to deliver part of what we agreed, we refund that part.</p>
+        </details>
+        <details>
+          <summary>Are you part of Roblox?</summary>
+          <p>No. Tranom is not affiliated with, endorsed by, or sponsored by Roblox Corporation, and we have no special access to Roblox's systems or staff. Roblox Support makes every decision about your account.</p>
         </details>
         <details>
           <summary>Will you ask for my password?</summary>
@@ -301,7 +381,7 @@
         </details>
         <details>
           <summary>What happens after I submit the form?</summary>
-          <p>We review your case and email you with your next steps, including the proof of ownership worth collecting.</p>
+          <p>We review your case and email you within one business day with your next steps, including which plan fits and the proof of ownership worth collecting.</p>
         </details>
         <details>
           <summary>What counts as proof of ownership?</summary>
@@ -324,9 +404,11 @@
         <h2 id="cta-title">Welcome back</h2>
         <p>Your recovery starts with one short form.</p>
         <a class="btn btn--black" href="#start">Start recovery</a>
+        <ul class="assure" aria-label="How we keep you safe"><li>Never asks for passwords, codes or cookies</li><li>Official Roblox channels only</li><li>Not affiliated with Roblox</li><li>Full refund if you cancel before work starts</li><li>Tranom Technologies LLC, Spokane, WA</li></ul>
       </div>
     </section>
   </main>
+
 
   <footer class="footer">
     <div class="footer__top">
@@ -335,15 +417,18 @@
         <span>Tranom</span>
       </a>
       <nav class="footer__links" aria-label="Footer">
+        <a href="/pricing">Pricing</a>
         <a href="/t1">Meet <span class="t1n">T1</span></a>
-        <a href="#use-cases">Use cases</a>
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
         <a href="#faq">FAQ</a>
         <a href="/privacy">Privacy Policy</a>
         <a href="/terms">Terms and Conditions</a>
+        <a href="https://www.roblox.com/support" target="_blank" rel="noopener">Roblox Support (free)</a>
         <button type="button" class="footer__cookie" data-consent-open>Cookie settings</button>
       </nav>
     </div>
-    <p class="footer__legal">Questions? Email <a href="mailto:support@tranom.com">support@tranom.com</a>. Tranom is not affiliated with, endorsed by, or sponsored by Roblox Corporation. Roblox is a trademark of Roblox Corporation. © 2026 Tranom Technologies LLC.</p>
+    <p class="footer__legal">Tranom Technologies LLC, 524 W Riverside Ave, Suite N, Spokane, WA 99201, United States. Email <a href="mailto:support@tranom.com">support@tranom.com</a>. Tranom is an independent, paid service. It is not affiliated with, endorsed by, or sponsored by Roblox Corporation, and contacting Roblox Support is free. Roblox is a trademark of Roblox Corporation. © 2026 Tranom Technologies LLC.</p>
   </footer>
 </div>
 

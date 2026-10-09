@@ -14,6 +14,42 @@ export type Database = {
   }
   public: {
     Tables: {
+      payments: {
+        Row: {
+          amount: string
+          created_at: string
+          email: string
+          full_name: string
+          id: string
+          order_uuid: string | null
+          paid_at: string | null
+          plan: string
+          status: string
+        }
+        Insert: {
+          amount: string
+          created_at?: string
+          email: string
+          full_name: string
+          id?: string
+          order_uuid?: string | null
+          paid_at?: string | null
+          plan: string
+          status?: string
+        }
+        Update: {
+          amount?: string
+          created_at?: string
+          email?: string
+          full_name?: string
+          id?: string
+          order_uuid?: string | null
+          paid_at?: string | null
+          plan?: string
+          status?: string
+        }
+        Relationships: []
+      }
       recovery_requests: {
         Row: {
           created_at: string

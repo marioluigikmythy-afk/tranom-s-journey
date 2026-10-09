@@ -28,7 +28,7 @@ export const Route = createFileRoute("/api/public/recovery-request")({
           !SITUATIONS.includes(situation) ||
           name.length < 2 || name.length > 80 ||
           !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 120 ||
-          !roblox_username || roblox_username.length > 20 ||
+          (!roblox_username && situation !== "username") || roblox_username.length > 20 ||
           details.length < 20 || details.length > 2000 ||
           get("consent") !== "yes"
         ) {

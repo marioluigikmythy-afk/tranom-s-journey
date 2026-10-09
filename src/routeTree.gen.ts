@@ -11,11 +11,14 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as CheckoutRouteImport } from './routes/checkout'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as T1RouteImport } from './routes/t1'
 import { Route as TermsRouteImport } from './routes/terms'
+import { Route as ApiPublicCheckoutRouteImport } from './routes/api/public/checkout'
+import { Route as ApiPublicPaymegateWebhookRouteImport } from './routes/api/public/paymegate-webhook'
 import { Route as ApiPublicRecoveryRequestRouteImport } from './routes/api/public/recovery-request'
 
 const IndexRoute = IndexRouteImport.update({
@@ -26,6 +29,11 @@ const IndexRoute = IndexRouteImport.update({
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CheckoutRoute = CheckoutRouteImport.update({
+  id: '/checkout',
+  path: '/checkout',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactRoute = ContactRouteImport.update({
@@ -53,6 +61,17 @@ const TermsRoute = TermsRouteImport.update({
   path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicCheckoutRoute = ApiPublicCheckoutRouteImport.update({
+  id: '/api/public/checkout',
+  path: '/api/public/checkout',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicPaymegateWebhookRoute =
+  ApiPublicPaymegateWebhookRouteImport.update({
+    id: '/api/public/paymegate-webhook',
+    path: '/api/public/paymegate-webhook',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicRecoveryRequestRoute =
   ApiPublicRecoveryRequestRouteImport.update({
     id: '/api/public/recovery-request',
@@ -63,32 +82,41 @@ const ApiPublicRecoveryRequestRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/t1': typeof T1Route
   '/terms': typeof TermsRoute
+  '/api/public/checkout': typeof ApiPublicCheckoutRoute
+  '/api/public/paymegate-webhook': typeof ApiPublicPaymegateWebhookRoute
   '/api/public/recovery-request': typeof ApiPublicRecoveryRequestRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/t1': typeof T1Route
   '/terms': typeof TermsRoute
+  '/api/public/checkout': typeof ApiPublicCheckoutRoute
+  '/api/public/paymegate-webhook': typeof ApiPublicPaymegateWebhookRoute
   '/api/public/recovery-request': typeof ApiPublicRecoveryRequestRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/t1': typeof T1Route
   '/terms': typeof TermsRoute
+  '/api/public/checkout': typeof ApiPublicCheckoutRoute
+  '/api/public/paymegate-webhook': typeof ApiPublicPaymegateWebhookRoute
   '/api/public/recovery-request': typeof ApiPublicRecoveryRequestRoute
 }
 export interface FileRouteTypes {
@@ -96,42 +124,54 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
+    | '/checkout'
     | '/contact'
     | '/pricing'
     | '/privacy'
     | '/t1'
     | '/terms'
+    | '/api/public/checkout'
+    | '/api/public/paymegate-webhook'
     | '/api/public/recovery-request'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about'
+    | '/checkout'
     | '/contact'
     | '/pricing'
     | '/privacy'
     | '/t1'
     | '/terms'
+    | '/api/public/checkout'
+    | '/api/public/paymegate-webhook'
     | '/api/public/recovery-request'
   id:
     | '__root__'
     | '/'
     | '/about'
+    | '/checkout'
     | '/contact'
     | '/pricing'
     | '/privacy'
     | '/t1'
     | '/terms'
+    | '/api/public/checkout'
+    | '/api/public/paymegate-webhook'
     | '/api/public/recovery-request'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  CheckoutRoute: typeof CheckoutRoute
   ContactRoute: typeof ContactRoute
   PricingRoute: typeof PricingRoute
   PrivacyRoute: typeof PrivacyRoute
   T1Route: typeof T1Route
   TermsRoute: typeof TermsRoute
+  ApiPublicCheckoutRoute: typeof ApiPublicCheckoutRoute
+  ApiPublicPaymegateWebhookRoute: typeof ApiPublicPaymegateWebhookRoute
   ApiPublicRecoveryRequestRoute: typeof ApiPublicRecoveryRequestRoute
 }
 
@@ -149,6 +189,13 @@ declare module '@tanstack/react-router' {
       path: '/about'
       fullPath: '/about'
       preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/checkout': {
+      id: '/checkout'
+      path: '/checkout'
+      fullPath: '/checkout'
+      preLoaderRoute: typeof CheckoutRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact': {
@@ -186,6 +233,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/checkout': {
+      id: '/api/public/checkout'
+      path: '/api/public/checkout'
+      fullPath: '/api/public/checkout'
+      preLoaderRoute: typeof ApiPublicCheckoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/paymegate-webhook': {
+      id: '/api/public/paymegate-webhook'
+      path: '/api/public/paymegate-webhook'
+      fullPath: '/api/public/paymegate-webhook'
+      preLoaderRoute: typeof ApiPublicPaymegateWebhookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/recovery-request': {
       id: '/api/public/recovery-request'
       path: '/api/public/recovery-request'
@@ -199,11 +260,14 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  CheckoutRoute: CheckoutRoute,
   ContactRoute: ContactRoute,
   PricingRoute: PricingRoute,
   PrivacyRoute: PrivacyRoute,
   T1Route: T1Route,
   TermsRoute: TermsRoute,
+  ApiPublicCheckoutRoute: ApiPublicCheckoutRoute,
+  ApiPublicPaymegateWebhookRoute: ApiPublicPaymegateWebhookRoute,
   ApiPublicRecoveryRequestRoute: ApiPublicRecoveryRequestRoute,
 }
 export const routeTree = rootRouteImport
